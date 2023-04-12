@@ -116,3 +116,58 @@ docker push todo:latest
 ```
 
 You can replace whatever image name and tag that you assigned previously with the ones used
+
+## Creating an ECS Cluster
+
+Use the old ECS Experience for this part
+
+To deactivate the new ECS Experience, click the switch on the top left after navigating to `Elastic Container Service`
+
+1. Navigate to `Elastic Container Service`
+2. Click on `Clusters` on the left sidebar
+3. Click on `Create Cluster` to start the creation process
+
+![image](https://user-images.githubusercontent.com/69208399/231595383-7dd299af-c88f-490f-a432-55c4c2c2564e.png)
+
+4. Select `EC2 Linux + Networking` and click `Next step` to continue
+
+![image](https://user-images.githubusercontent.com/69208399/231596292-680d2eb0-c8c8-4448-98c3-d5db44ee3e07.png)
+
+5. Name your cluster
+6. Choose your instance type, for this example a `t3.micro` will be used
+
+![image](https://user-images.githubusercontent.com/69208399/231601310-436c9138-21e5-463b-ae82-418b23e2f4c3.png)
+
+7. Click on `Create cluster` to create a new cluster
+
+## Create a new Task Definition
+
+1. Select `Task Definitions` from the left sidebar
+2. Click on `Create new Task Definition` to begin the process
+
+![image](https://user-images.githubusercontent.com/69208399/231601777-d0699c44-c76b-4d2d-ae88-c399ec7818fc.png)
+
+3. Click on `EC2` and `Next step` to continue
+
+![image](https://user-images.githubusercontent.com/69208399/231602307-4c3848de-7fab-47fc-ae60-4516d89f5f04.png)
+
+4. Enter a task definition name, preferably the repository name
+5. Set `Task role` to `None`
+
+![image](https://user-images.githubusercontent.com/69208399/231602508-b2ec4e6b-2976-4536-99bc-70a915d0a9ce.png)
+
+6. Set `Task memory (MiB)` to 450
+7. Set `Task CPU (unit)` 1024
+8. Click on `Add container` to define and add a new container to the task
+
+![image](https://user-images.githubusercontent.com/69208399/231602741-7cbbccd0-a5d1-4809-8364-467faf82333b.png)
+
+9. Set `Container name` to the name of the repository
+10. Set `Image` as the ECS repository URI, followed by a latest version tag eg. `:latest`
+11. Set `Memory Limits (MiB)` to 128 for both `Hard` and `Soft` limits
+12. Set `Host port` to 80, `Container port` to 3000
+13. Click on `Add` to continue
+
+![image](https://user-images.githubusercontent.com/69208399/231603607-472c05e1-bd90-4849-81eb-66c0f97c18cd.png)
+
+Scroll down and click on `Create` to create a new Task Definition
