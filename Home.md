@@ -16,6 +16,9 @@ To follow the documentation below, the following requirements are needed:
 - [Running the Docker Image (Docker Desktop)](#running-the-docker-image-docker-desktop)
 - [Creating an ECR Repository](#creating-an-ecr-repository)
 - [Pushing the Docker Image to ECR Repository](#pushing-the-docker-image-to-ecr-repository)
+- [Creating an ECS Cluster](#creating-an-ecs-cluster)
+- [Creating a Task Definition](#creating-a-task-definition)
+- [Starting an ECS Service](#starting-an-ecs-service)
 
 ## Building the Docker Image
 
@@ -140,7 +143,7 @@ To deactivate the new ECS Experience, click the switch on the top left after nav
 
 7. Click on `Create cluster` to create a new cluster
 
-## Create a new Task Definition
+## Creating a new Task Definition
 
 1. Select `Task Definitions` from the left sidebar
 2. Click on `Create new Task Definition` to begin the process
@@ -171,3 +174,33 @@ To deactivate the new ECS Experience, click the switch on the top left after nav
 ![image](https://user-images.githubusercontent.com/69208399/231603607-472c05e1-bd90-4849-81eb-66c0f97c18cd.png)
 
 Scroll down and click on `Create` to create a new Task Definition
+
+## Starting an ECS Service
+
+Use the new ECS Experience for this part
+
+To activate the new ECS Experience, click the switch on the top left after navigating to `Elastic Container Service`
+
+1. Select `Clusters` from the left sidebar
+2. Click on your cluster, mine was `todo`
+
+![aws-ecs](https://user-images.githubusercontent.com/69208399/231605485-6cde4e85-5099-4ea7-8bfe-7d40d24332ef.png)
+
+3. Click on `Tasks`
+4. Click on `Run new task` to start a new task
+
+![image](https://user-images.githubusercontent.com/69208399/231605900-c26c78af-52a8-4c65-b27f-e0706ba79543.png)
+
+5. Set `Launch type` as EC2
+6. Set `Application type` as `Service`
+7. Set `Family` to todo and leave the revision as the latest unless you need a specific version
+8. Set `Service name` as `{repositoryname}-service`
+9. Set `Service type` as `Replica`
+
+![image](https://user-images.githubusercontent.com/69208399/231606652-5805c0ae-1498-42bf-a34d-a736d5556049.png)
+
+10. Set `Min running tasks %` to 0
+
+![image](https://user-images.githubusercontent.com/69208399/231607192-798fe214-da7b-42c3-9032-9dd74069cce1.png)
+
+Scroll below and click on `Create` to start the service
