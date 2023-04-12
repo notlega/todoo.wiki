@@ -97,5 +97,22 @@ Afterwards, scroll to the bottom and click `Create repository` to successfully c
 
 Before pushing the Docker image, we need to retrieve the ECR repository URI to log in to Docker as AWS
 
-1. 
+1. Copy the URI that has been blocked out for safety reasons within the image below
 
+![aws-ecr](https://user-images.githubusercontent.com/69208399/231589784-756db359-0992-4890-b9fc-5d50ab528a8a.png)
+
+2. Use the following commands in your terminal to login and push the image into ECR
+
+```bash
+aws ecr get-login-password --region *region* | docker login -u AWS --password-stdin *aws_account_id.dkr.ecr.region.amazonaws.com*
+```
+
+Fill in the appropriate `region` and replace `aws_account_id.dkr.ecr.region.amazonaws.com` with the URI without the repository name behind
+
+Afterwards, push the Docker image into ECR
+
+```bash
+docker push todo:latest
+```
+
+You can replace whatever image name and tag that you assigned previously with the ones used
