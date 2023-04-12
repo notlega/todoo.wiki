@@ -1,12 +1,23 @@
 # Todoo's Wiki Page
 
+To follow the documentation below, the following requirements are needed:
+
+- Docker
+- Docker Account (Optional)
+- Docker Desktop (Optional)
+- AWS CLI
+- AWS Account
+- NodeJS
+
 ## Table of Contents
 
-- [Building the Docker image](#building-the-docker-image)
-- [Running the Docker image](#running-the-docker-image)
-- [Running the Docker image (Docker Desktop)](#running-the-docker-image-docker-desktop)
+- [Building the Docker Image](#building-the-docker-image)
+- [Running the Docker Image](#running-the-docker-image)
+- [Running the Docker Image (Docker Desktop)](#running-the-docker-image-docker-desktop)
+- [Creating an ECR Repository](#creating-an-ecr-repository)
+- [Pushing the Docker Image to ECR Repository](#pushing-the-docker-image-to-ecr-repository)
 
-## Building the Docker image
+## Building the Docker Image
 
 To build the Docker image, run the following command:
 
@@ -16,7 +27,7 @@ docker build -t todo:latest .
 
 The command above builds a Docker image with the tag `todo:latest` using the `Dockerfile` in the current working directory
 
-## Running the Docker image
+## Running the Docker Image
 
 To run the docker image we built in the previous section, run the following command:
 
@@ -43,7 +54,7 @@ docker stop todo
 
 This stops the container named `todo`
 
-## Running the Docker image (Docker Desktop)
+## Running the Docker Image (Docker Desktop)
 
 1. Select `Images` from the right sidebar
 2. Find the name of the image and click on the run button
@@ -59,3 +70,32 @@ The reason why port `80` is used is to allow the following links to be used to v
 
 - [http://localhost](http://localhost)
 - [http://127.0.0.1](http://127.0.0.1)
+
+Afterwards, just click on `Run` to start the container
+
+To stop the container, navigate to `Containers` and click on the trash bin next to the `todo` named container
+
+![image](https://user-images.githubusercontent.com/69208399/231585956-0eec30fb-a238-4af9-b839-6ce1f985e5d5.png)
+
+## Creating an ECR Repository
+
+1. Login to AWS
+2. Navigate to the `Elastic Container Registry` service
+3. Make sure you are in `Singapore`/`ap-southeast-1`
+4. Click on `Repositories`
+5. Under `Private`, click on `Create repository`
+
+![image](https://user-images.githubusercontent.com/69208399/231587156-aec2863c-b999-4cca-b37f-75df68bc6476.png)
+
+6. Fill in a repository name, preferably using the same name as your GitHub repository
+
+![image](https://user-images.githubusercontent.com/69208399/231587849-c1162c82-e9ff-424b-b038-5ae9992a40c6.png)
+
+Afterwards, scroll to the bottom and click `Create repository` to successfully create an ECR repository
+
+## Pushing the Docker Image to ECR Repository
+
+Before pushing the Docker image, we need to retrieve the ECR repository URI to log in to Docker as AWS
+
+1. 
+
